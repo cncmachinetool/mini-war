@@ -1,11 +1,15 @@
-const PLAYER_SPEED = 6;
+const PLAYER_SPEED = 6; // 每帧最大移动距离
 const BULLET_SPEED = 10;
 const ENEMY_SPEED = 2.5;
 const FIRE_INTERVAL = 400; // ms
+const SPAWN_INTERVAL = 800; // ms
 
 Page({
   data: {
-    score: 0
+    score: 0,
+    best: 0,
+    status: "loading",
+    message: ""
   },
   onLoad() {
     this.canvas = tt.createCanvasContext("gameCanvas", this);
@@ -17,6 +21,7 @@ Page({
         this.width = rect.width;
         this.height = rect.height;
         this.resetGame();
+        this.setData({ status: "menu", message: "点击开始游戏" });
         this.loop();
       })
       .exec();
@@ -27,11 +32,28 @@ Page({
     this.enemies = [];
     this.lastFire = Date.now();
     this.lastSpawn = Date.now();
+    this.touchX = this.player.x;
     this.setData({ score: 0 });
   },
   onTouch(e) {
+    if (this.data.status !== "playing") return;
     const touch = e.touches[0];
-    this.player.x = touch.x;
+    this.touchX = this.clampX(touch.x);
+  },
+  clampX(x) {
+    const min = this.player.r;
+    const max = this.width - this.player.r;
+    if (x < min) return min;
+    if (x > max) return max;
+    return x;
+  },
+  handleStart() {
+    if (this.data.status === "loading") return;
+    this.startGame();
+  },
+  startGame() {
+    this.resetGame();
+    this.setData({ status: "playing", message: "" });
   },
   spawnEnemy() {
     const x = Math.random() * (this.width - 30) + 15;
@@ -45,8 +67,17 @@ Page({
   },
   update() {
     const now = Date.now();
+    if (this.data.status !== "playing") return;
+
+    // 玩家缓动移动
+    if (this.touchX !== undefined) {
+      const dx = this.touchX - this.player.x;
+      const step = Math.abs(dx) < PLAYER_SPEED ? dx : Math.sign(dx) * PLAYER_SPEED;
+      this.player.x = this.clampX(this.player.x + step);
+    }
+
     // spawn enemy
-    if (now - this.lastSpawn > 800) {
+    if (now - this.lastSpawn > SPAWN_INTERVAL) {
       this.spawnEnemy();
       this.lastSpawn = now;
     }
@@ -86,10 +117,18 @@ Page({
       const dx = this.player.x - en.x;
       const dy = this.player.y - en.y;
       if (Math.sqrt(dx * dx + dy * dy) < this.player.r + en.r) {
-        this.resetGame();
+        this.finishGame();
         break;
       }
     }
+  },
+  finishGame() {
+    const best = Math.max(this.data.best, this.data.score);
+    this.setData({
+      best,
+      status: "over",
+      message: "游戏结束，点击重新开始"
+    });
   },
   draw() {
     const ctx = this.canvas;
