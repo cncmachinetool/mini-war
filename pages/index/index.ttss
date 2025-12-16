@@ -1,0 +1,24 @@
+.container {
+  width: 100vw;
+  height: 100vh;
+  background: #0b1021;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.game-canvas {
+  width: 100vw;
+  height: 80vh;
+  background: #0f162f;
+  border: 1px solid #1f2b4a;
+}
+.score {
+  color: #f5f5f5;
+  font-size: 18px;
+  margin-top: 8px;
+}
+.tip {
+  color: #99a3c4;
+  font-size: 14px;
+  margin-top: 4px;
+}

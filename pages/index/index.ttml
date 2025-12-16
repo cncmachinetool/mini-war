@@ -1,0 +1,12 @@
+<view class="container">
+  <canvas
+    id="gameCanvas"
+    canvas-id="gameCanvas"
+    class="game-canvas"
+    bindtouchstart="onTouch"
+    bindtouchmove="onTouch"
+    type="2d"
+  ></canvas>
+  <view class="score">得分：{{score}}</view>
+  <view class="tip">拖动屏幕左右移动，松手自动发射</view>
+</view>
