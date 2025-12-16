@@ -1,0 +1,19 @@
+<view class="container">
+  <canvas
+    id="gameCanvas"
+    canvas-id="gameCanvas"
+    class="game-canvas"
+    bindtouchstart="onTouch"
+    bindtouchmove="onTouch"
+    type="2d"
+  ></canvas>
+  <view class="score">得分：{{score}} ｜ 最高：{{best}}</view>
+  <view class="tip">拖动屏幕左右移动，松手自动发射</view>
+  <view class="overlay" tt:if="{{status !== 'playing'}}">
+    <view class="overlay-card">
+      <view class="overlay-title">{{message}}</view>
+      <view class="overlay-sub" tt:if="{{status === 'over'}}">本局得分：{{score}}，最高纪录：{{best}}</view>
+      <button class="start-btn" bindtap="handleStart">{{status === 'menu' ? '开始游戏' : '重新开始'}}</button>
+    </view>
+  </view>
+</view>

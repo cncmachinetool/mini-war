@@ -1,0 +1,62 @@
+.container {
+  width: 100vw;
+  height: 100vh;
+  background: #0b1021;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.game-canvas {
+  width: 100vw;
+  height: 80vh;
+  background: #0f162f;
+  border: 1px solid #1f2b4a;
+}
+.score {
+  color: #f5f5f5;
+  font-size: 18px;
+  margin-top: 8px;
+}
+.tip {
+  color: #99a3c4;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.overlay-card {
+  background: #121b35;
+  border: 1px solid #1f2b4a;
+  padding: 20px 24px;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  min-width: 240px;
+  text-align: center;
+}
+.overlay-title {
+  font-size: 18px;
+  color: #f5f5f5;
+  margin-bottom: 10px;
+}
+.overlay-sub {
+  font-size: 14px;
+  color: #c5c8da;
+  margin-bottom: 16px;
+}
+.start-btn {
+  background: linear-gradient(135deg, #4dd0e1, #29b6f6);
+  color: #0b1021;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 16px;
+}

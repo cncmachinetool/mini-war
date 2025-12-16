@@ -1,0 +1,10 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "射击小游戏",
+    "navigationStyle": "custom",
+    "backgroundTextStyle": "light"
+  }
+}
