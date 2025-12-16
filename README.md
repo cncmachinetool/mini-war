@@ -7,6 +7,7 @@
 app.json           # 小程序页面与窗口配置
 app.js             # 应用生命周期
 app.ttss           # 全局样式占位
+game.json          # 小游戏方向等配置
 pages/index/       # 主游戏页面
   ├─ index.json    # 页面标题
   ├─ index.ttml    # 视图与画布
